@@ -14,7 +14,7 @@ public class Main {
         int initialHp =sc.nextInt();
         int initialX=sc.nextInt();
         int initialY=sc.nextInt();
-        int exitX = sc.nextInt(); 
+        int exitX = sc.nextInt();
         int exitY = sc.nextInt();
 
         Room[][] grid = new Room[N][M];
@@ -59,7 +59,7 @@ public class Main {
 
         mainPath.add(new Dungeon.PathNode(initialX, initialY, initialPlayer.getHp()));
 
-        D.Backtrack(initialX,initialY,initialPlayer,mainPath);
+        D.backtrack(initialX,initialY,initialPlayer,mainPath);
 
 
 

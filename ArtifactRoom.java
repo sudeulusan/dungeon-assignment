@@ -1,5 +1,10 @@
 public class ArtifactRoom extends Room{
     private char artifactType;
+    /**
+     * @param x row position
+     * @param y column position
+     * @param t artifact type character (A, B, or L)
+     */
     public ArtifactRoom(int x,int y,char t) {
         super(x, y, t);
         this.artifactType = t;

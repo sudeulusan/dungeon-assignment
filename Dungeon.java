@@ -1,12 +1,11 @@
-import java.io.File;
-import java.io.PrintWriter;
+
 import java.util.ArrayList;
 
 public class Dungeon {
     private Room[][] grid;
 
     /**
-     * PathNode is a static inner class since it only makes sense within Dungeon context.
+     * PathNode is a static inner class since it only makes sense within Dungeon class.
      * Stores a single step in the path: position and player's HP at that point.
      */
     static class PathNode{
@@ -20,7 +19,6 @@ public class Dungeon {
             this.hp=hp;
         }
         @Override
-        //override to determine output format
         public String toString() {
             return "(" + r + "," + c + "," + hp + ")";
         }
@@ -66,14 +64,14 @@ public class Dungeon {
      * @param p current player state (i am using deep copy in that method)
      * @param currentPath path taken so far
      */
-    void Backtrack(int r, int c, Player p, ArrayList<PathNode> currentPath) {
+    public void backtrack(int r, int c, Player p, ArrayList<PathNode> currentPath) {
 
         Room currentRoom = grid[r][c];
         if (currentRoom.getType() == 'K'){
             keyFound=true;
         }
 
-        if (currentRoom.getType() == 'X' && p.getkeyStat()) {
+        if (currentRoom.getType() == 'X' && p.getKeyStat()) {
             // Prefer path with higher remaining HP; if equal, prefer shorter path
             if (bestPath.isEmpty()) {
                 bestPath = new ArrayList<>(currentPath);
@@ -99,7 +97,7 @@ public class Dungeon {
 
             currentPath.add(new PathNode(r - 1, c, copy.getHp()));
 
-            Backtrack(r - 1, c, copy, new ArrayList<>(currentPath));
+            backtrack(r - 1, c, copy, new ArrayList<>(currentPath));
 
             isVisited[r - 1][c] = false;
             currentPath.remove(currentPath.size() - 1);
@@ -116,7 +114,7 @@ public class Dungeon {
 
             currentPath.add(new PathNode(r, c + 1, copy.getHp()));
 
-            Backtrack(r, c + 1, copy, new ArrayList<>(currentPath));
+            backtrack(r, c + 1, copy, new ArrayList<>(currentPath));
 
             isVisited[r][c + 1] = false;
             currentPath.remove(currentPath.size() - 1);
@@ -133,7 +131,7 @@ public class Dungeon {
 
             currentPath.add(new PathNode(r + 1, c, copy.getHp()));
 
-            Backtrack(r + 1, c, copy, new ArrayList<>(currentPath));
+            backtrack(r + 1, c, copy, new ArrayList<>(currentPath));
 
             isVisited[r + 1][c] = false;
             currentPath.remove(currentPath.size() - 1);
@@ -150,7 +148,7 @@ public class Dungeon {
 
             currentPath.add(new PathNode(r, c - 1, copy.getHp()));
 
-            Backtrack(r, c - 1, copy, new ArrayList<>(currentPath));
+            backtrack(r, c - 1, copy, new ArrayList<>(currentPath));
 
             isVisited[r][c - 1] = false;
             currentPath.remove(currentPath.size() - 1);

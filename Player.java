@@ -37,7 +37,7 @@ public class Player {
     public int getShield(){
         return this.shield;}
 
-    public boolean getkeyStat(){
+    public boolean getKeyStat(){
         return this.keyStat;}
 
     /**

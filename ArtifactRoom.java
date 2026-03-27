@@ -5,7 +5,10 @@ public class ArtifactRoom extends Room{
         this.artifactType = t;
     }
 
-
+    /**
+     * Applies artifact effect based on type: A = ArmorRelic (+6 shield),
+     * B = BoostRelic (+4 shield), L = RelicHeal (+10 HP).
+     */
     public void effect(Player p){
         switch (artifactType){
             case('A') :
@@ -16,6 +19,7 @@ public class ArtifactRoom extends Room{
                 break;
             case('L') :
                 p.takeHeal(10);
+                break;
         }
     }
 }

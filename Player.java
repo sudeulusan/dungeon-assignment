@@ -1,12 +1,13 @@
 public class Player {
-    private int hp;
     private int x;
     private int y;
     private int shield;
     private boolean keyStat;
     private int maxHP;
     private int currentHP;
-    public Player(int row,int column,int currentHP,int maxhp){ //constructor method for player
+
+
+    public Player(int row,int column,int currentHP,int maxhp){
         this.x=row;
         this.y=column;
         this.currentHP=currentHP;
@@ -14,15 +15,24 @@ public class Player {
         this.shield=0;
         this.maxHP=maxhp;
     }
-    public Player(Player oldPlayer) { //To deep copy when we do backtracking I use this stats
+    /**
+     * Deep copy constructor that i used during backtracking.
+     * Each recursive branch gets its own independent player/copy state.
+     *
+     * @param oldPlayer player to copy
+     */
+
+    public Player(Player oldPlayer) {
         this.currentHP = oldPlayer.currentHP;
         this.shield = oldPlayer.shield;
         this.keyStat = oldPlayer.keyStat;
         this.x = oldPlayer.x;
         this.y = oldPlayer.y;
+        this.maxHP=oldPlayer.maxHP;
     }
+
     public int getHp(){
-        return this.hp;}
+        return this.currentHP;}
 
     public int getShield(){
         return this.shield;}
@@ -30,12 +40,18 @@ public class Player {
     public boolean getkeyStat(){
         return this.keyStat;}
 
-    public void takeDamage(int Damage){ //This method checks if the shield exits if it is then it applies
+    /**
+     * Applies damage to the player, reducing shield first if exists.
+     * Effective damage = max(0, damage - shieldValue).
+     *
+     * @param damage incoming damage amount
+     */
+    public void takeDamage(int damage){
         if (this.shield>0){
-            int realDamage= shield-Damage;
+            int realDamage= shield-damage;
             if (realDamage<0){
                 realDamage= Math.abs(realDamage);
-                this.hp-=realDamage;
+                this.currentHP-=realDamage;
                 this.shield=0;
             }
             else{
@@ -43,21 +59,24 @@ public class Player {
             }
         }
         else{
-            this.hp-=Damage;
+            this.currentHP-=damage;
         }
     }
+
+
     public void setShield(int shield){
         this.shield=shield;
-
     }
+
     public void setKey(boolean hasKey){
         this.keyStat=hasKey;
-
     }
-    public void takeHeal(int Heal){
-        this.currentHP+=Heal;
+
+    public void takeHeal(int heal){
+        this.currentHP+=heal;
         if(this.currentHP>maxHP){
             this.currentHP=maxHP;
         }
     }
+
 }

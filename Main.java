@@ -5,10 +5,11 @@ import java.util.Scanner;
 import java.io.File;
 public class Main {
 
-    public static void Main(String[] args) throws FileNotFoundException {
-        Scanner sc = new Scanner(new File("input.txt"));
+    public static void main(String[] args) throws FileNotFoundException {
+        Scanner sc = new Scanner(new File(args[0]));
         int N = sc.nextInt();
         int M = sc.nextInt();
+
         Dungeon D = new Dungeon(N, M);
         int initialHp =sc.nextInt();
         int initialX=sc.nextInt();
@@ -41,54 +42,56 @@ public class Main {
                 }
             }
     }
-        D.grid = grid;
+        D.setGrid(grid);
+
         Player initialPlayer = new Player(initialX ,initialY ,initialHp,initialHp);
+
         ArrayList<Dungeon.PathNode> mainPath = new ArrayList<>();
-        D.isVisited[initialX][initialY] = true;
+
+        D.setVisited(initialX, initialY, true);
+
         Room startingRoom= grid[initialX] [initialY];
+
         startingRoom.effect(initialPlayer);
+
         mainPath.add(new Dungeon.PathNode(initialX, initialY, initialPlayer.getHp()));
+
         D.Backtrack(initialX,initialY,initialPlayer,mainPath);
-        PrintWriter writer = new PrintWriter(new File("output.txt"));
 
 
-        /// //WİN//
-        if (!D.bestPath.isEmpty()){
+
+        PrintWriter writer = new PrintWriter(new File(args[1]));
+
+        //success statement
+        if (!D.getBestPath().isEmpty()){
             writer.println("RESULT: SUCCESS");
-            int remainingHealth =D.bestPath.get(D.bestPath.size()-1).hp;
+            int remainingHealth =D.getBestPath().get(D.getBestPath().size()-1).hp;
             writer.println("MAX_HEALTH: " + initialHp);
             writer.println("REMAINING_HEALTH: " +remainingHealth);
-            int steps =D.bestPath.size()-1;
+            int steps =D.getBestPath().size()-1;
             writer.println("STEPS: " + steps);
             writer.println("PATH:");
-
-            for (int i = 0; i < D.bestPath.size(); i++){
-
-                writer.print( D.bestPath.get(i));
-                if (i<D.bestPath.size()-1){
+            //loop for writing exact path
+            for (int i = 0; i < D.getBestPath().size(); i++){
+                writer.print( D.getBestPath().get(i));
+                if (i<D.getBestPath().size()-1){
                     writer.print(" -> ");
                 }
 
             }
 
         }
-
-        /// /FAİLURE
+        //failure statements
         else {
             writer.println("RESULT: FAILURE");
             writer.println("MAX_HEALTH: " + initialHp);
-            if(!D.keyFound){
+            if(!D.getKeyEverFound()){
                 writer.println("REASON: No key found.");
-
             }
             else{
                 writer.println("REASON: Player died before reaching the exit.");
             }
-
         }
         writer.close();
-
-
-
     }
 }

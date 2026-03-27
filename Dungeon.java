@@ -1,7 +1,14 @@
+import java.io.File;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 
 public class Dungeon {
-    Room[][] grid;
+    private Room[][] grid;
+
+    /**
+     * PathNode is a static inner class since it only makes sense within Dungeon context.
+     * Stores a single step in the path: position and player's HP at that point.
+     */
     static class PathNode{
         int r;
         int c;
@@ -13,16 +20,21 @@ public class Dungeon {
             this.hp=hp;
         }
         @Override
+        //override to determine output format
         public String toString() {
             return "(" + r + "," + c + "," + hp + ")";
         }
     }
-    ArrayList<PathNode> currentPath =new ArrayList<>();
-    ArrayList<PathNode> bestPath =new ArrayList<>();
+
+
+
+    private ArrayList<PathNode> bestPath =new ArrayList<>();
+
     private int N;
     private int M;
-    boolean[][] isVisited;
-    boolean keyFound;
+    private boolean[][] isVisited;
+    private boolean keyFound;
+
     public Dungeon(int N, int M) {
         this.N = N;
         this.M = M;
@@ -30,6 +42,30 @@ public class Dungeon {
         this.grid = new Room[N][M];
     }
 
+    public boolean getKeyEverFound(){
+        return keyFound;
+    }
+
+    public void setVisited(int row, int col, boolean value) {
+        this.isVisited[row][col] = value;
+    }
+
+    public void setGrid(Room[][] grid) {
+        this.grid = grid;
+    }
+    public ArrayList<PathNode> getBestPath() {
+        return bestPath;
+    }
+    /**
+     * Recursively explores all paths using backtracking.
+     * Tries directions in order: Up, Right, Down, Left.
+     * Updates bestPath if a better valid path is found.
+     *
+     * @param r current row
+     * @param c current column
+     * @param p current player state (i am using deep copy in that method)
+     * @param currentPath path taken so far
+     */
     void Backtrack(int r, int c, Player p, ArrayList<PathNode> currentPath) {
 
         Room currentRoom = grid[r][c];
@@ -38,24 +74,22 @@ public class Dungeon {
         }
 
         if (currentRoom.getType() == 'X' && p.getkeyStat()) {
-
+            // Prefer path with higher remaining HP; if equal, prefer shorter path
             if (bestPath.isEmpty()) {
                 bestPath = new ArrayList<>(currentPath);
-
-            } else if (p.getHp() > bestPath.get(bestPath.size() - 1).hp) {
+            }
+            else if (p.getHp() > bestPath.get(bestPath.size() - 1).hp) {
                 bestPath = new ArrayList<>(currentPath);
-
-            } else if (p.getHp() == bestPath.get(bestPath.size() - 1).hp &&
+            }
+            else if (p.getHp() == bestPath.get(bestPath.size() - 1).hp &&
                     bestPath.size() > currentPath.size()) {
                 bestPath = new ArrayList<>(currentPath);
             }
-
             return;
         }
 
         // --- UP ---
-        if (r - 1 >= 0 && r - 1 < N && c >= 0 && c < M &&
-                !isVisited[r - 1][c] && p.getHp() > 0) {
+        if (r - 1 >= 0 && r - 1 < N && c >= 0 && c < M && !isVisited[r - 1][c] && p.getHp() > 0) {
 
             isVisited[r - 1][c] = true;
 
@@ -72,8 +106,7 @@ public class Dungeon {
         }
 
         // --- RIGHT ---
-        if (r >= 0 && r < N && c + 1 >= 0 && c + 1 < M &&
-                !isVisited[r][c + 1] && p.getHp() > 0) {
+        if (r >= 0 && r < N && c + 1 >= 0 && c + 1 < M && !isVisited[r][c + 1] && p.getHp() > 0) {
 
             isVisited[r][c + 1] = true;
 
@@ -90,8 +123,7 @@ public class Dungeon {
         }
 
         // --- DOWN ---
-        if (r + 1 >= 0 && r + 1 < N && c >= 0 && c < M &&
-                !isVisited[r + 1][c] && p.getHp() > 0) {
+        if (r + 1 >= 0 && r + 1 < N && c >= 0 && c < M &&  !isVisited[r + 1][c] && p.getHp() > 0) {
 
             isVisited[r + 1][c] = true;
 
@@ -108,8 +140,7 @@ public class Dungeon {
         }
 
         // --- LEFT ---
-        if (r >= 0 && r < N && c - 1 >= 0 && c - 1 < M &&
-                !isVisited[r][c - 1] && p.getHp() > 0) {
+        if (r >= 0 && r < N && c - 1 >= 0 && c - 1 < M &&  !isVisited[r][c - 1] && p.getHp() > 0) {
 
             isVisited[r][c - 1] = true;
 

@@ -14,6 +14,8 @@ public class Main {
         int initialHp =sc.nextInt();
         int initialX=sc.nextInt();
         int initialY=sc.nextInt();
+        int exitX = sc.nextInt(); 
+        int exitY = sc.nextInt();
 
         Room[][] grid = new Room[N][M];
         for (int i=0; i<N; i++){
@@ -39,6 +41,7 @@ public class Main {
                         break;
                     case 'K': grid[i][j]=new KeyRoom(i, j,symbol);
                         break;
+
                 }
             }
     }
